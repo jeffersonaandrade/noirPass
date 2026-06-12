@@ -1,14 +1,10 @@
 /**
- * Testes de interações autenticadas: favoritos, reviews e comentários.
- *
- * Todos os testes pulam graciosamente se não houver eventos no banco.
- * As ações modificam estado real no banco — cada teste tenta reverter
- * (ex: desfavoritar após favoritar), mas sem garantia de cleanup completo.
+ * LEGADO � favoritos/reviews via RSVP. Reviews fora do escopo V1 marketplace.
  */
 import { test, expect } from '@playwright/test'
-import { loginViaAPI } from './helpers/auth'
-import { skipUnlessSupabase } from './helpers/env'
-import { getApprovedEventId, waitForEventDetailReady } from './helpers/events'
+import { loginViaAPI } from '../helpers/auth'
+import { skipUnlessSupabase } from '../helpers/env'
+import { getApprovedEventId, waitForEventDetailReady } from '../helpers/events'
 
 async function getFirstEventId(page: Parameters<typeof loginViaAPI>[0]) {
   return getApprovedEventId(page)

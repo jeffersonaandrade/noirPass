@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test'
-import { apiLogin, createApprovedEventWithFreeTicket } from './helpers/marketplace'
-import { loginViaAPI } from './helpers/auth'
-import { assertAppIsVelvetPass, skipUnlessSupabase } from './helpers/env'
-import { jwtSecretAvailable, signTestToken, JWT_DEP_MSG } from './helpers/tokens'
+import { apiLogin, createApprovedEventWithFreeTicket } from '../helpers/marketplace'
+import { loginViaAPI } from '../helpers/auth'
+import { assertAppIsVelvetPass, skipUnlessSupabase } from '../helpers/env'
+import { jwtSecretAvailable, signTestToken, JWT_DEP_MSG } from '../helpers/tokens'
 
 test.beforeAll(async ({ request }) => {
   await assertAppIsVelvetPass(request)

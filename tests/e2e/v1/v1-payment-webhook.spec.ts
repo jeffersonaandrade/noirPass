@@ -1,8 +1,8 @@
 import { createHmac } from 'crypto'
 import { test, expect } from '@playwright/test'
-import { apiLogin } from './helpers/marketplace'
-import { assertAppIsVelvetPass, skipUnlessSupabase } from './helpers/env'
-import './helpers/tokens' // garante dotenv(.env.local) carregado para MERCADOPAGO_WEBHOOK_SECRET
+import { apiLogin } from '../helpers/marketplace'
+import { assertAppIsVelvetPass, skipUnlessSupabase } from '../helpers/env'
+import '../helpers/tokens' // garante dotenv(.env.local) carregado para MERCADOPAGO_WEBHOOK_SECRET
 
 test.beforeAll(async ({ request }) => {
   await assertAppIsVelvetPass(request)

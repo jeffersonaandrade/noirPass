@@ -169,10 +169,58 @@ Migrations em [`supabase/migrations/`](supabase/migrations/):
 | 2 | `20260523120000_marketplace_base_schema.sql` | Tabelas marketplace |
 | 3 | `20260524120000_marketplace_rpc_functions.sql` | RPCs transacionais |
 | 4 | `20260525120000_order_events.sql` | Timeline de pedidos |
+| 5 | `20260526120000_public_grants.sql` | Grants para roles Supabase local (anon/authenticated/service_role) |
 
 O seed ([`scripts/seed-e2e.ts`](scripts/seed-e2e.ts)) é idempotente, prefixa dados com `[E2E]` e **aborta se `SUPABASE_URL` não for local** — nunca roda contra projeto remoto. Cria: `client/producer/admin@eventapp.com` (UUIDs v4 válidos), evento grátis e pago aprovados, lotes, pedido pago com 2 tickets (1 válido para check-in, 1 usado com `checkin_log`).
 
 Se a porta 3000 estiver ocupada por outro app, defina `E2E_BASE_URL` (ex.: `http://localhost:3001`) — o [`playwright.config.ts`](playwright.config.ts) deriva a porta do servidor a partir dela.
+
+### Relatorio E2E (gate V1 - 2026-06-12)
+
+Ultima rodada consolidada (`npx playwright test --project=chromium`, Supabase local + seed):
+
+| Metrica | Valor |
+|---------|-------|
+| Total | 125 |
+| Passed | 116 |
+| Failed | 0 |
+| Skipped | 7 |
+| Flaky (passou no retry) | 2 |
+
+**Skips documentados (nao bloqueiam V1):**
+
+| Spec | Motivo |
+|------|--------|
+| `admin.spec.ts` (2x) | Aprovar/rejeitar evento pendente - skip se nao houver PENDING no banco |
+| `legacy/checkin-rsvp.spec.ts` (2x) | Legado RSVP - /api/attendances fora do escopo V1 marketplace |
+| `legacy/interactions.spec.ts` (2x) | Reviews dependem de RSVP confirmado (legado) |
+| `responsive.spec.ts` (1x) | Menu hamburguer - skip condicional se header nao renderiza |
+
+**Decisao de produto:** V1 marketplace = orders -> tickets -> check-in. RSVP via /api/attendances permanece legado (tests/e2e/legacy/).
+
+### Estrutura da suite
+
+```
+tests/e2e/
+  v1/
+  legacy/
+  helpers/
+  *.spec.ts
+```
+
+### Cobertura V1 por papel
+
+| Area | Spec | Cobertura |
+|------|------|-----------|
+| CLIENT | v1/v1-client-free-purchase.spec.ts | Order gratis -> confirm-free -> wallet/QR/orders UI |
+| PRODUCER | v1/v1-producer-ops.spec.ts | Hub evento, lotes, vendas, participantes |
+| ADMIN | v1/v1-admin-ops.spec.ts | Aprovacao, visao admin |
+| CHECK-IN | v1/v1-ticket-checkin.spec.ts | Ticket real (orders/tickets), nao RSVP |
+| PAYMENT | v1/v1-payment-webhook.spec.ts | Webhook HMAC -> paid -> tickets -> order_events |
+| AUTH/SECURITY | v1/v1-auth.spec.ts, v1/v1-security.spec.ts | Login demo, RBAC, tokens |
+
+**Proximo gate E2E:** v1/v1-client-paid-purchase.spec.ts (checkout -> webhook -> wallet -> check-in).
+
 
 ## Logging e LGPD
 

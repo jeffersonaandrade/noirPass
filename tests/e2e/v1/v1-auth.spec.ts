@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
-import { DEMO_CREDENTIALS, loginViaUI, type DemoRole } from './helpers/auth'
-import { assertAppIsVelvetPass, skipUnlessSupabase } from './helpers/env'
-import { jwtSecretAvailable, signTestToken, JWT_DEP_MSG } from './helpers/tokens'
+import { DEMO_CREDENTIALS, loginViaUI, type DemoRole } from '../helpers/auth'
+import { assertAppIsVelvetPass, skipUnlessSupabase } from '../helpers/env'
+import { jwtSecretAvailable, signTestToken, JWT_DEP_MSG } from '../helpers/tokens'
 
 test.beforeAll(async ({ request }) => {
   await assertAppIsVelvetPass(request)

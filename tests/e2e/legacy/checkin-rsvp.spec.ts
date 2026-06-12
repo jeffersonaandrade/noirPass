@@ -1,20 +1,9 @@
 /**
- * Testes de check-in via API.
- *
- * NOTA — Bug pré-existente:
- * Os usuários demo possuem IDs no formato "00000000-0000-0000-0000-00000000000X".
- * O Zod v4 (usado em createAttendanceSchema) aplica validação UUID RFC 4122 estrita,
- * rejeitando IDs com nibble de versão 0. Por isso, testes que dependem de criar uma
- * presença via /api/attendances/events/:id/attend ficam em skip até que existam usuários
- * com UUIDs válidos ou que o schema seja ajustado.
- *
- * Testes ativos:
- * - check-in com código inválido → 404
- * - check-in sem autenticação → 401
- * - check-in por cliente (sem permissão) → 403
+ * LEGADO � RSVP via /api/attendances (fora do escopo V1 marketplace).
+ * V1 usa orders ? tickets ? check-in.
  */
 import { test, expect } from '@playwright/test'
-import { loginViaAPI, DEMO_CREDENTIALS } from './helpers/auth'
+import { loginViaAPI, DEMO_CREDENTIALS } from '../helpers/auth'
 
 async function getAnyEventId(page: Parameters<typeof loginViaAPI>[0]): Promise<string | null> {
   const resp = await page.request.get('/api/events?limit=20')

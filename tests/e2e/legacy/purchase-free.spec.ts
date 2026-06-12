@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
-import { loginViaAPI } from './helpers/auth'
-import { apiLogin, createApprovedEventWithFreeTicket } from './helpers/marketplace'
+import { loginViaAPI } from '../helpers/auth'
+import { apiLogin, createApprovedEventWithFreeTicket } from '../helpers/marketplace'
 
 test.describe('Compra grátis — ponta a ponta', () => {
   test('order → confirm-free → ticket → QR → check-in', async ({ page, context }) => {

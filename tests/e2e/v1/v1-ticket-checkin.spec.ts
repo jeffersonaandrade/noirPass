@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test'
-import { apiLogin, createApprovedEventWithFreeTicket } from './helpers/marketplace'
-import { assertAppIsVelvetPass, skipUnlessSupabase } from './helpers/env'
+import { apiLogin, createApprovedEventWithFreeTicket } from '../helpers/marketplace'
+import { assertAppIsVelvetPass, skipUnlessSupabase } from '../helpers/env'
 
 test.beforeAll(async ({ request }) => {
   await assertAppIsVelvetPass(request)
