@@ -1,0 +1,17 @@
+<svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">VelvetPass Monograma VP</title>
+  <desc id="desc">Monograma VP em gradiente rose e champagne.</desc>
+  <defs>
+    <linearGradient id="vpGrad" x1="25" y1="20" x2="155" y2="155" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F5C0B5"/>
+      <stop offset="0.48" stop-color="#AE3E72"/>
+      <stop offset="1" stop-color="#6B2D4F"/>
+    </linearGradient>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="1 0 0 0 0.68  0 1 0 0 0.24  0 0 1 0 0.45  0 0 0 0.35 0" result="glow"/>
+      <feMerge><feMergeNode in="glow"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <text x="28" y="128" font-family="Cormorant Garamond, Georgia, serif" font-size="118" font-weight="700" letter-spacing="-10" fill="url(#vpGrad)" filter="url(#softGlow)">VP</text>
+</svg>

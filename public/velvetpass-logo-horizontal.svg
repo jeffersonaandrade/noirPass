@@ -1,0 +1,28 @@
+<svg width="720" height="180" viewBox="0 0 720 180" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">VelvetPass Logo Horizontal</title>
+  <desc id="desc">Monograma VP com wordmark VelvetPass e tagline Acesso ao que importa.</desc>
+  <defs>
+    <linearGradient id="vpGrad" x1="25" y1="25" x2="155" y2="150" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F5C0B5"/>
+      <stop offset="0.46" stop-color="#AE3E72"/>
+      <stop offset="1" stop-color="#6B2D4F"/>
+    </linearGradient>
+    <linearGradient id="wordGrad" x1="245" y1="45" x2="570" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F5F1EE"/>
+      <stop offset="0.58" stop-color="#F5F1EE"/>
+      <stop offset="0.72" stop-color="#C9A96E"/>
+      <stop offset="1" stop-color="#AE3E72"/>
+    </linearGradient>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="1 0 0 0 0.68  0 1 0 0 0.24  0 0 1 0 0.45  0 0 0 0.35 0" result="glow"/>
+      <feMerge><feMergeNode in="glow"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#softGlow)">
+    <text x="48" y="125" font-family="Cormorant Garamond, Georgia, serif" font-size="112" font-weight="700" letter-spacing="-9" fill="url(#vpGrad)">VP</text>
+    <line x1="190" y1="47" x2="190" y2="135" stroke="#C9A96E" stroke-opacity="0.45"/>
+    <text x="230" y="104" font-family="Cormorant Garamond, Georgia, serif" font-size="66" font-weight="600" letter-spacing="-2" fill="url(#wordGrad)">velvet<tspan font-style="italic" fill="#AE3E72">Pass</tspan></text>
+    <text x="234" y="137" font-family="DM Sans, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="6" fill="#C9A96E">ACESSO AO QUE IMPORTA</text>
+  </g>
+</svg>

@@ -1,0 +1,14 @@
+<svg width="520" height="130" viewBox="0 0 520 130" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">VelvetPass Wordmark</title>
+  <desc id="desc">Wordmark VelvetPass com tagline Acesso ao que importa.</desc>
+  <defs>
+    <linearGradient id="wordGrad" x1="20" y1="20" x2="460" y2="110" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F5F1EE"/>
+      <stop offset="0.58" stop-color="#F5F1EE"/>
+      <stop offset="0.72" stop-color="#C9A96E"/>
+      <stop offset="1" stop-color="#AE3E72"/>
+    </linearGradient>
+  </defs>
+  <text x="35" y="73" font-family="Cormorant Garamond, Georgia, serif" font-size="64" font-weight="600" letter-spacing="-2" fill="url(#wordGrad)">velvet<tspan font-style="italic" fill="#AE3E72">Pass</tspan></text>
+  <text x="39" y="104" font-family="DM Sans, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="6" fill="#C9A96E">ACESSO AO QUE IMPORTA</text>
+</svg>

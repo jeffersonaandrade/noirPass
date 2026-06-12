@@ -1,26 +1,307 @@
 @import "tailwindcss";
 
+/* ================================================================
+   VelvetPass Design System
+   "Velvet Dark" — warm, absorvente, editorial, cinematográfico
+   ================================================================ */
+
+/* Raw CSS custom properties */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Backgrounds — warm dark, slight mauve undertone */
+  --bg-primary:    #0E0B0D;
+  --bg-secondary:  #181318;
+  --bg-card:       #201B20;
+  --bg-elevated:   #2A242A;
+
+  /* Text — warmer tones */
+  --text-primary:   #F5F1EE;
+  --text-secondary: #9A9090;
+  --text-muted:     #5C5055;
+
+  /* Borders — warm mauve cast */
+  --border-subtle:  #2C2428;
+  --border-default: #423840;
 }
 
+/* ── Tailwind v4 theme tokens ── */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  /* Backgrounds */
+  --color-bg-primary:   var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-bg-card:      var(--bg-card);
+  --color-bg-elevated:  var(--bg-elevated);
+
+  /* Brand — Velvet Rose + Champagne Gold */
+  --color-brand-primary:   #AE3E72;
+  --color-brand-secondary: #C9A96E;
+
+  /* Gold / VIP accents */
+  --color-gold:   #C9A96E;
+  --color-velvet: #6B2D4F;
+
+  /* Glow / ambient — novo accent */
+  --color-brand-glow:          rgba(174, 62, 114, 0.12);
+  --color-brand-glow-strong:   rgba(174, 62, 114, 0.22);
+  --color-brand-secondary-glow: rgba(201, 169, 110, 0.10);
+  --color-velvet-glow:         rgba(174, 62, 114, 0.12);
+  --color-surface-glass:       rgba(255, 255, 255, 0.04);
+  --color-surface-glass-hover: rgba(255, 255, 255, 0.06);
+
+  /* Text */
+  --color-text-primary:   var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted:     var(--text-muted);
+  --color-text-on-brand:  #FFFFFF;
+
+  /* Borders */
+  --color-border-subtle:      var(--border-subtle);
+  --color-border-default:     var(--border-default);
+  --color-border-brand:       rgba(174, 62, 114, 0.30);
+  --color-border-brand-subtle: rgba(174, 62, 114, 0.12);
+  --color-border-glass:       rgba(255, 255, 255, 0.07);
+
+  /* Status */
+  --color-success: #22C55E;
+  --color-error:   #EF4444;
+  --color-warning: #F59E0B;
+
+  /* Legacy aliases — mantidos para compatibilidade */
+  --color-primary-50:  #fdf2f6;
+  --color-primary-100: #fce7ef;
+  --color-primary-500: #AE3E72;
+  --color-primary-600: #9A3265;
+  --color-accent-500:  #C9A96E;
+  --color-accent-600:  #B8955C;
+
+  /* Fonts */
+  --font-sans:    var(--font-dm-sans, 'DM Sans'), 'Inter', sans-serif;
+  --font-display: var(--font-cormorant, 'Cormorant Garamond'), 'Georgia', serif;
+  --font-mono:    'JetBrains Mono', monospace;
+
+  /* ── Typography scale ── */
+  --text-display-2xl: clamp(2.25rem, 5vw, 4.5rem);
+  --text-display-2xl--line-height: 1.06;
+  --text-display-2xl--letter-spacing: 0;
+
+  --text-display-xl: clamp(1.875rem, 4vw, 3.5rem);
+  --text-display-xl--line-height: 1.08;
+  --text-display-xl--letter-spacing: 0;
+
+  --text-display-lg: clamp(1.5rem, 3vw, 2.25rem);
+  --text-display-lg--line-height: 1.12;
+  --text-display-lg--letter-spacing: 0;
+
+  --text-display-md: 1.75rem;
+  --text-display-md--line-height: 1.18;
+  --text-display-md--letter-spacing: 0;
+
+  --text-heading-xl: 1.5rem;
+  --text-heading-xl--line-height: 1.25;
+  --text-heading-xl--letter-spacing: 0;
+
+  --text-heading-lg: 1.25rem;
+  --text-heading-lg--line-height: 1.3;
+  --text-heading-lg--letter-spacing: 0;
+
+  --text-heading-md: 1.125rem;
+  --text-heading-md--line-height: 1.35;
+
+  --text-heading-sm: 1rem;
+  --text-heading-sm--line-height: 1.4;
+
+  --text-body-lg: 1rem;
+  --text-body-lg--line-height: 1.65;
+
+  --text-body-md: 0.875rem;
+  --text-body-md--line-height: 1.6;
+
+  --text-body-sm: 0.8125rem;
+  --text-body-sm--line-height: 1.55;
+
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.03em;
+
+  --text-label-sm: 0.6875rem;
+  --text-label-sm--line-height: 1.4;
+  --text-label-sm--letter-spacing: 0.05em;
+
+  /* ── Shadows ── */
+  --shadow-card:          0 2px 8px rgba(0, 0, 0, 0.45);
+  --shadow-card-hover:    0 8px 40px rgba(0, 0, 0, 0.65);
+  --shadow-card-glow:     0 4px 24px rgba(174, 62, 114, 0.18);
+  --shadow-btn-cta:       0 4px 16px rgba(174, 62, 114, 0.30);
+  --shadow-modal:         0 24px 64px rgba(0, 0, 0, 0.85);
+  --shadow-navbar:        0 1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-glow-brand:    0 0 48px rgba(174, 62, 114, 0.14);
+  --shadow-glow-ambient:  0 0 80px rgba(174, 62, 114, 0.07);
+  --shadow-inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --shadow-glass:         0 4px 16px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-search-focus:  0 0 0 3px rgba(174, 62, 114, 0.18), 0 8px 32px rgba(0, 0, 0, 0.4);
+  --shadow-velvet:        0 8px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-featured:      0 24px 80px rgba(0, 0, 0, 0.70);
+
+  /* ── Border radius ── */
+  --radius-xs:   4px;
+  --radius-sm:   8px;
+  --radius-md:   12px;
+  --radius-card: 12px;
+  --radius-lg:   16px;
+  --radius-xl:   24px;
+  --radius-pill: 9999px;
+
+  /* ── Transitions ── */
+  --duration-default: 200ms;
+  --duration-velvet:  400ms;
+  --duration-slow:    500ms;
+  --ease-default:     cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-velvet:      cubic-bezier(0.25, 0.1, 0.25, 1);
+
+  /* ── Animations ── */
+  --animate-fade-in:       fadeIn 0.3s ease-in-out;
+  --animate-slide-up:      slideUp 0.25s ease-out;
+  --animate-scale-in:      scaleIn 0.2s ease-out;
+  --animate-shimmer-slide: shimmer-slide 2s linear infinite;
+  --animate-spin-around:   spin-around calc(var(--speed, 3s) * 2) infinite linear;
+  --animate-shiny-text:    shiny-text 8s infinite;
+  --animate-pulse-soft:    pulse-soft 2.5s ease-in-out infinite;
+  --animate-velvet-reveal: velvet-reveal 0.6s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ── Custom utilities ── */
+
+@utility bg-gradient-brand {
+  background-image: linear-gradient(135deg, #AE3E72 0%, #C9A96E 100%);
+}
+
+@utility bg-gradient-brand-vertical {
+  background-image: linear-gradient(180deg, #AE3E72 0%, #6B2D4F 100%);
+}
+
+@utility bg-gradient-section {
+  background-image: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(174, 62, 114, 0.08) 0%, transparent 70%);
+}
+
+@utility bg-gradient-hero-overlay {
+  background-image: linear-gradient(180deg,
+    rgba(14, 11, 13, 0) 0%,
+    rgba(14, 11, 13, 0.55) 45%,
+    rgba(14, 11, 13, 0.97) 100%);
+}
+
+@utility bg-gradient-spotlight-overlay {
+  background-image: linear-gradient(180deg,
+    rgba(14, 11, 13, 0.15) 0%,
+    rgba(14, 11, 13, 0.30) 35%,
+    rgba(14, 11, 13, 0.92) 100%);
+}
+
+@utility bg-gradient-card-overlay {
+  background-image: linear-gradient(180deg, transparent 25%, rgba(0, 0, 0, 0.95) 100%);
+}
+
+/* Velvet mesh — warm dark glow */
+@utility bg-mesh-hero {
+  background-color: #0E0B0D;
+  background-image:
+    radial-gradient(ellipse 110% 70% at 50% -5%, rgba(174, 62, 114, 0.10) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 35% at 85% 60%, rgba(201, 169, 110, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 30% at 15% 85%, rgba(174, 62, 114, 0.04) 0%, transparent 50%);
+}
+
+@utility bg-footer-wave {
+  background-image: radial-gradient(ellipse 90% 80% at 50% 100%, rgba(174, 62, 114, 0.14) 0%, transparent 65%);
+}
+
+@utility text-gradient-brand {
+  background-image: linear-gradient(135deg, #AE3E72 0%, #C9A96E 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+}
+
+@utility animate-velvet-reveal {
+  animation: velvet-reveal 0.6s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+
+@utility max-w-content {
+  max-width: 1280px;
+}
+
+@utility max-w-form {
+  max-width: 480px;
+}
+
+@utility scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Keyframes ── */
+@keyframes fadeIn {
+  0%   { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes slideUp {
+  0%   { transform: translateY(12px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes scaleIn {
+  0%   { transform: scale(0.96); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes shimmer-slide {
+  to { transform: translate(calc(100cqw - 100%), 0); }
+}
+
+@keyframes spin-around {
+  0%         { transform: translateZ(0) rotate(0); }
+  15%, 35%   { transform: translateZ(0) rotate(90deg); }
+  65%, 85%   { transform: translateZ(0) rotate(270deg); }
+  100%       { transform: translateZ(0) rotate(360deg); }
+}
+
+@keyframes shiny-text {
+  0%, 90%, 100% {
+    background-position: calc(-100% - var(--shiny-width, 100px)) 0;
+  }
+  30%, 60% {
+    background-position: calc(100% + var(--shiny-width, 100px)) 0;
   }
 }
 
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.45; }
+}
+
+/* Velvet reveal — entrada suave para spotlight hero */
+@keyframes velvet-reveal {
+  0%   { transform: translateY(28px); opacity: 0; filter: blur(4px); }
+  100% { transform: translateY(0); opacity: 1; filter: blur(0px); }
+}
+
+/* ── Base ── */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:focus-visible {
+  outline: 2px solid #AE3E72;
+  outline-offset: 2px;
 }
